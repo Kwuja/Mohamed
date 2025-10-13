@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المباراة القادمة: نيجيريا ضد ليسوتو</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+    }
+    h1, h2, h3, h4 {
+      color: #005a20; /* Green color for Nigeria */
+    }
+    .match-header {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .team img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 10px;
+    }
+    #countdown {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #d9534f;
+      margin: 20px 0;
+      border: 2px dashed #005a20;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    .match-details p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      margin: 5px 0;
+    }
+    .match-details strong {
+      color: #333;
+    }
+    .live-broadcast {
+      margin-top: 20px;
+    }
+    .live-broadcast a {
+      display: inline-block;
+      background-color: #007bff;
+      color: #fff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 1.1em;
+      transition: background-color 0.3s;
+    }
+    .live-broadcast a:hover {
+      background-color: #0056b3;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+  <h1 class="mb-4">تصفيات كأس العالم 2026 - أفريقيا</h1>
+  
+  <div class="match-header">
+    <div class="team">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/79/Nigeria_national_football_team_logo.svg/1200px-Nigeria_national_football_team_logo.svg.png" alt="شعار نيجيريا">
+      <span>نيجيريا (النسور)</span>
+    </div>
+    <span>ضد</span>
+    <div class="team">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lesotho_Football_Association_logo.png/523px-Lesotho_Football_Association_logo.png" alt="شعار ليسوتو">
+      <span>ليسوتو</span>
+    </div>
+  </div>
+
+  <h3>المباراة القادمة</h3>
+  <h4 id="countdown"></h4>
+
+  <div class="match-details">
+    <p><strong>التاريخ:</strong> 10 أكتوبر 2025</p>
+    <p><strong>التوقيت:</strong> 7:00 مساءً بتوقيت القاهرة</p>
+    <p><strong>البطولة:</strong> تصفيات أفريقيا المؤهلة لكأس العالم 2026</p>
+    <p><strong>الملعب:</strong> (لم يتم تحديده بعد بشكل رسمي)</p>
+  </div>
+
+  <div class="live-broadcast">
+    <h2>القنوات الناقلة</h2>
+    <p>من المتوقع أن يتم نقل المباراة على تطبيق "شاهد" ومنصات أخرى تملك حقوق بث تصفيات أفريقيا. [6, 14]</p>
+    <a href="https://shahid.mbc.net/" target="_blank">مشاهدة عبر شاهد</a>
+  </div>
+</div>
+
+<script>
+  // Set the match date (7:00 PM Cairo time is 5:00 PM UTC)
+  var matchDate = new Date("Oct 10, 2025 19:00:00").getTime();
+
+  var x = setInterval(function() {
+    var now = new Date().getTime();
+    var distance = matchDate - now;
+
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+      days + " يوم " + hours + " ساعة " + minutes + " دقيقة " + seconds + " ثانية ";
+
+    if (distance < 0) {
+      clearInterval(x);
+      document.getElementById("countdown").innerHTML = "المباراة بدأت الآن!";
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
